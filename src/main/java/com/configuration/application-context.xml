@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+ 
+   <bean id = "html" class="example.message_converters_withlifecycle.HtmlMessageConverter">
+     
+   </bean>
+   
+   <bean id = "pdf" class="example.message_converters_withlifecycle.PDFMessageConverter">
+   </bean>
+   
+   <bean id="msgConverter" class="example.message_converters_withlifecycle.MessageConverter" init-method="init" destroy-method="destroy">
+     
+     <property name="converter" ref="html"></property>
+     <property name="message" value="Hello guys"></property>
+   
+   </bean>
+
+</beans>
